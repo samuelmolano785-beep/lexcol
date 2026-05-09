@@ -7,6 +7,7 @@ import SentenciasView from './views/SentenciasView';
 import JuezasView from './views/JuezasView';
 import ConstitucionView from './views/ConstitucionView';
 import AjustesView from './views/AjustesView';
+import AlertasView from './views/AlertasView';
 
 export default function App() {
   const [currentView, setCurrentView] = useState<ViewState>('login');
@@ -43,6 +44,7 @@ export default function App() {
       {currentView === 'sentencias' && <SentenciasView />}
       {currentView === 'juezas' && <JuezasView />}
       {currentView === 'constitucion' && <ConstitucionView />}
+      {currentView === 'alertas' && <AlertasView />}
       {currentView === 'ajustes' && <AjustesView user={user} onUpdateProfile={handleUpdateProfile} />}
     </Layout>
   );

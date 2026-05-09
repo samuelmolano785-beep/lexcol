@@ -6,7 +6,8 @@ import {
   Users, 
   Settings, 
   LogOut, 
-  Menu
+  Menu,
+  Bell
 } from 'lucide-react';
 import { useState } from 'react';
 
@@ -22,6 +23,7 @@ export default function Layout({ children, currentView, setCurrentView, user, on
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const navItems = [
+    { id: 'alertas', label: 'Alertas y Citaciones', icon: Bell, badge: 2 },
     { id: 'asesor', label: 'Estrategia AI', icon: Scale },
     { id: 'sentencias', label: 'Sentencias', icon: Book },
     { id: 'juezas', label: 'Directorio de Jueces', icon: Gavel },
@@ -53,22 +55,29 @@ export default function Layout({ children, currentView, setCurrentView, user, on
         <nav className="flex-1 py-6 px-3 space-y-1">
           {navItems.map((item) => (
             <button
-              key={item.id}
-              onClick={() => {
-                setCurrentView(item.id);
-                setSidebarOpen(false);
-              }}
-              className={`
-                w-full flex items-center gap-3 px-3 py-3 rounded-md transition-colors text-sm font-medium
-                ${currentView === item.id 
-                  ? 'bg-legal-gold/20 text-legal-gold-light' 
-                  : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                }
-              `}
-            >
-              <item.icon className="w-5 h-5" />
-              {item.label}
-            </button>
+               key={item.id}
+               onClick={() => {
+                 setCurrentView(item.id as ViewState);
+                 setSidebarOpen(false);
+               }}
+               className={`
+                 w-full flex items-center justify-between px-3 py-3 rounded-md transition-colors text-sm font-medium
+                 ${currentView === item.id 
+                   ? 'bg-legal-gold/20 text-legal-gold-light' 
+                   : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                 }
+               `}
+             >
+               <div className="flex items-center gap-3">
+                 <item.icon className="w-5 h-5" />
+                 {item.label}
+               </div>
+               {('badge' in item) && item.badge ? (
+                 <span className="bg-red-500 text-white text-[10px] px-2 py-0.5 rounded-full font-bold">
+                   {item.badge}
+                 </span>
+               ) : null}
+             </button>
           ))}
         </nav>
 

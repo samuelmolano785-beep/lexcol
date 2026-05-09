@@ -4,7 +4,8 @@ export type ViewState =
   | 'sentencias'
   | 'juezas'
   | 'ajustes'
-  | 'constitucion';
+  | 'constitucion'
+  | 'alertas';
 
 export interface User {
   id: string;
