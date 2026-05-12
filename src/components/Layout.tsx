@@ -23,13 +23,16 @@ export default function Layout({ children, currentView, setCurrentView, user, on
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const navItems = [
-    { id: 'alertas', label: 'Alertas y Citaciones', icon: Bell, badge: 2 },
-    { id: 'asesor', label: 'Estrategia AI', icon: Scale },
-    { id: 'sentencias', label: 'Sentencias', icon: Book },
-    { id: 'juezas', label: 'Directorio de Jueces', icon: Gavel },
-    { id: 'constitucion', label: 'Constitución (Artículos)', icon: Book },
-    { id: 'ajustes', label: 'Mi Perfil', icon: Settings },
-  ] as const;
+    { id: 'abogados_list', label: 'Directorio de Abogados', icon: Users, roles: ['ciudadano'] },
+    { id: 'derechos', label: 'Mis Derechos', icon: Book, roles: ['ciudadano'] },
+    { id: 'detector', label: 'Detector de Contradicciones', icon: Scale, roles: ['juez'] },
+    { id: 'asesor', label: 'Simulador de Casos AI', icon: Scale, roles: ['abogado'] },
+    { id: 'alertas', label: 'Alertas y Citaciones', icon: Bell, badge: 2, roles: ['abogado', 'juez'] },
+    { id: 'sentencias', label: 'Sentencias', icon: Book, roles: ['abogado', 'juez'] },
+    { id: 'juezas', label: 'Directorio de Jueces', icon: Gavel, roles: ['abogado'] },
+    { id: 'constitucion', label: 'Constitución (Artículos)', icon: Book, roles: ['abogado', 'juez', 'ciudadano'] },
+    { id: 'ajustes', label: 'Mi Perfil', icon: Settings, roles: ['abogado', 'juez', 'ciudadano'] },
+  ].filter(item => item.roles.includes(user.role));
 
   return (
     <div className="flex h-screen bg-slate-50 font-sans">

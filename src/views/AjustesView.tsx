@@ -178,7 +178,10 @@ export default function AjustesView({ user, onUpdateProfile }: AjustesViewProps)
               </h3>
             </div>
             <div className="p-0">
-              <button className="w-full flex items-center justify-between px-6 py-4 border-b border-slate-50 hover:bg-slate-50 cursor-pointer text-left focus:outline-none transition-colors">
+              <button 
+                onClick={() => alert('Se enviará un correo con instrucciones para cambiar la contraseña.')}
+                className="w-full flex items-center justify-between px-6 py-4 border-b border-slate-50 hover:bg-slate-50 cursor-pointer text-left focus:outline-none transition-colors"
+              >
                 <div className="flex items-center gap-3">
                   <Key className="w-5 h-5 text-slate-400" />
                   <div>

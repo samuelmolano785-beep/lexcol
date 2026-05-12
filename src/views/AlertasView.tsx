@@ -91,10 +91,16 @@ export default function AlertasView() {
             </div>
             {alerta.estado !== 'Completado' && (
                <div className="flex flex-col sm:flex-row xl:flex-col gap-2 shrink-0">
-                  <button className="px-4 py-2 bg-legal-blue text-white rounded-lg font-medium hover:bg-slate-800 transition-colors w-full xl:w-auto">
+                  <button 
+                    onClick={() => alert('Evento añadido al calendario personal con éxito.')}
+                    className="px-4 py-2 bg-legal-blue text-white rounded-lg font-medium hover:bg-slate-800 transition-colors w-full xl:w-auto"
+                  >
                     Añadir a Calendario
                   </button>
-                  <button className="px-4 py-2 border border-slate-200 text-slate-600 rounded-lg font-medium hover:bg-slate-50 transition-colors w-full xl:w-auto">
+                  <button 
+                    onClick={() => alert(`Abriendo expediente del caso: ${alerta.caso}`)}
+                    className="px-4 py-2 border border-slate-200 text-slate-600 rounded-lg font-medium hover:bg-slate-50 transition-colors w-full xl:w-auto"
+                  >
                     Ver Detalles del Caso
                   </button>
                </div>

@@ -42,3 +42,69 @@ Estructura tu respuesta exactamente así:
     throw new Error('Hubo un error al generar la estrategia legal con IA.');
   }
 }
+
+export async function* regenerateStrategyStream(
+  caseProblem: string
+) {
+  const systemPrompt = `Eres un abogado litigante experto en derecho en Colombia.
+Se han modificado los detalles del caso. Analiza los nuevos hechos y genera una nueva estrategia.
+
+Nuevos Hechos / Problema del caso:
+${caseProblem}
+
+INSTRUCCIONES CRÍTICAS:
+Estructura tu respuesta exactamente así, utilizando el formato Markdown:
+- **Resumen y Valoración del Caso**
+- **Leyes y Artículos Clave para Ganar**
+- **Plan de Acción paso a paso (Estrategia)**
+- **Documentación y Pruebas a presentar**`;
+
+  try {
+    const responseStream = await ai.models.generateContentStream({
+      model: 'gemini-2.5-flash',
+      contents: systemPrompt,
+    });
+    
+    for await (const chunk of responseStream) {
+      if (chunk.text) {
+        yield chunk.text;
+      }
+    }
+  } catch (error) {
+    console.error('Error regenerating strategy:', error);
+    throw new Error('Hubo un error al generar la nueva estrategia legal con IA.');
+  }
+}
+
+export async function* generateContradiccionesStream(
+  evidencia: string
+) {
+  const systemPrompt = `Eres un juez y analista experto en determinar inconsistencias en testimonios jurídicos.
+Tienes que leer las declaraciones, testimonios y fechas proporcionadas y encontrar todas las contradicciones.
+
+Evidencia a analizar:
+${evidencia}
+
+INSTRUCCIONES CRÍTICAS:
+Estructura tu respuesta exactamente así, utilizando el formato Markdown:
+- **Resumen de los Hechos**
+- **Discrepancias y Contradicciones Detectadas** (Usa viñetas, especifica quién dice qué y por qué se contradice).
+- **Línea de Tiempo Sugerida**
+- **Valoración de Credibilidad**`;
+
+  try {
+    const responseStream = await ai.models.generateContentStream({
+      model: 'gemini-2.5-flash',
+      contents: systemPrompt,
+    });
+    
+    for await (const chunk of responseStream) {
+      if (chunk.text) {
+        yield chunk.text;
+      }
+    }
+  } catch (error) {
+    console.error('Error generating contradicciones:', error);
+    throw new Error('Hubo un error al generar el análisis de contradicciones.');
+  }
+}

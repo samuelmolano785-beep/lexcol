@@ -10,6 +10,7 @@ export default function LoginView({ onLogin }: LoginViewProps) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
+  const [role, setRole] = useState<'abogado' | 'juez' | 'ciudadano'>('ciudadano');
   const [view, setView] = useState<'login' | 'register' | 'forgot'>('login');
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -19,11 +20,12 @@ export default function LoginView({ onLogin }: LoginViewProps) {
       setView('login');
       return;
     }
+
     // Simulate login/register
     const mockUser: User = {
       id: '1',
-      name: view === 'register' ? name : (email.split('@')[0] || 'Abogado Prueba'),
-      role: 'abogado',
+      name: view === 'register' ? name : (email.split('@')[0] || 'Usuario Prueba'),
+      role: role,
     };
     onLogin(mockUser);
   };
@@ -55,8 +57,25 @@ export default function LoginView({ onLogin }: LoginViewProps) {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-legal-gold focus:border-legal-gold outline-none transition-shadow"
-                placeholder="Dr. Juan Pérez"
+                placeholder="Ej. Juan Pérez"
               />
+            </div>
+          )}
+
+          {view !== 'forgot' && (
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-1">
+                Tipo de Cuenta
+              </label>
+              <select
+                value={role}
+                onChange={(e) => setRole(e.target.value as 'abogado' | 'juez' | 'ciudadano')}
+                className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-legal-gold focus:border-legal-gold outline-none transition-shadow bg-white"
+              >
+                <option value="ciudadano">Ciudadano</option>
+                <option value="abogado">Abogado</option>
+                <option value="juez">Juez</option>
+              </select>
             </div>
           )}
 

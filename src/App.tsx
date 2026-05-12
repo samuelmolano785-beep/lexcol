@@ -8,6 +8,9 @@ import JuezasView from './views/JuezasView';
 import ConstitucionView from './views/ConstitucionView';
 import AjustesView from './views/AjustesView';
 import AlertasView from './views/AlertasView';
+import AbogadosListView from './views/AbogadosListView';
+import DetectorContradiccionesView from './views/DetectorContradiccionesView';
+import DerechosView from './views/DerechosView';
 
 export default function App() {
   const [currentView, setCurrentView] = useState<ViewState>('login');
@@ -15,7 +18,9 @@ export default function App() {
 
   const handleLogin = (loggedUser: User) => {
     setUser(loggedUser);
-    setCurrentView('asesor');
+    if (loggedUser.role === 'ciudadano') setCurrentView('abogados_list');
+    else if (loggedUser.role === 'juez') setCurrentView('sentencias');
+    else setCurrentView('asesor');
   };
 
   const handleLogout = () => {
@@ -41,6 +46,9 @@ export default function App() {
       onLogout={handleLogout}
     >
       {currentView === 'asesor' && <AsesorView />}
+      {currentView === 'abogados_list' && <AbogadosListView />}
+      {currentView === 'derechos' && <DerechosView setCurrentView={setCurrentView} />}
+      {currentView === 'detector' && <DetectorContradiccionesView />}
       {currentView === 'sentencias' && <SentenciasView />}
       {currentView === 'juezas' && <JuezasView />}
       {currentView === 'constitucion' && <ConstitucionView />}
