@@ -4,7 +4,7 @@ let aiInstance: GoogleGenAI | null = null;
 function getAi() {
   if (!aiInstance) {
     aiInstance = new GoogleGenAI({
-      GEMINI_API_KEY=AIzaSyCEMFCIFi-l5vfhHyLigJHWhXJ0_n6Zx0o
+           aiey: "AIzaSyCEFCIFi-l5vfhHyLiJWXJ_n6x0
     });
   }
   return aiInstance;
