@@ -1,8 +1,14 @@
 import { GoogleGenAI } from "@google/genai";
 
-const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY,
-});
+let aiInstance: GoogleGenAI | null = null;
+function getAi() {
+  if (!aiInstance) {
+    aiInstance = new GoogleGenAI({
+      apiKey: process.env.GEMINI_API_KEY || "dummy_key_to_prevent_crash_at_startup",
+    });
+  }
+  return aiInstance;
+}
 
 export async function* generateLegalStrategyStream(
   caseDescription: string,
@@ -27,7 +33,7 @@ Estructura tu respuesta exactamente así:
   const prompt = `${systemPrompt}\n\nDetalles del Caso:\n${caseDescription}`;
 
   try {
-    const responseStream = await ai.models.generateContentStream({
+    const responseStream = await getAi().models.generateContentStream({
       model: "gemini-2.5-flash",
       contents: prompt,
     });
@@ -58,7 +64,7 @@ Estructura tu respuesta exactamente así, utilizando el formato Markdown:
 - **Documentación y Pruebas a presentar**`;
 
   try {
-    const responseStream = await ai.models.generateContentStream({
+    const responseStream = await getAi().models.generateContentStream({
       model: "gemini-2.5-flash",
       contents: systemPrompt,
     });
@@ -91,7 +97,7 @@ Estructura tu respuesta exactamente así, utilizando el formato Markdown:
 - **Valoración de Credibilidad**`;
 
   try {
-    const responseStream = await ai.models.generateContentStream({
+    const responseStream = await getAi().models.generateContentStream({
       model: "gemini-2.5-flash",
       contents: systemPrompt,
     });
