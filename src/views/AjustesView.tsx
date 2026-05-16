@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { User } from '../types';
-import { User as UserIcon, Bell, Shield, Key, GraduationCap, Users } from 'lucide-react';
+import { User as UserIcon, Bell, Shield, Key, GraduationCap, Users, CheckCircle } from 'lucide-react';
 
 interface AjustesViewProps {
   user: User;
@@ -9,6 +9,7 @@ interface AjustesViewProps {
 
 export default function AjustesView({ user, onUpdateProfile }: AjustesViewProps) {
   const [isEditing, setIsEditing] = useState(false);
+  const [passwordSent, setPasswordSent] = useState(false);
   
   // Local state for editing
   const [editData, setEditData] = useState({
@@ -28,6 +29,11 @@ export default function AjustesView({ user, onUpdateProfile }: AjustesViewProps)
       apprentices: editData.apprentices,
     });
     setIsEditing(false);
+  };
+
+  const handlePasswordReset = () => {
+    setPasswordSent(true);
+    setTimeout(() => setPasswordSent(false), 5000);
   };
 
   return (
@@ -178,8 +184,14 @@ export default function AjustesView({ user, onUpdateProfile }: AjustesViewProps)
               </h3>
             </div>
             <div className="p-0">
+              {passwordSent && (
+                <div className="px-6 py-3 bg-green-50 border-b border-green-100 flex items-center gap-2 text-green-700 text-sm">
+                  <CheckCircle className="w-5 h-5 text-green-500" />
+                  Se ha enviado un correo con instrucciones para cambiar la contraseña.
+                </div>
+              )}
               <button 
-                onClick={() => alert('Se enviará un correo con instrucciones para cambiar la contraseña.')}
+                onClick={handlePasswordReset}
                 className="w-full flex items-center justify-between px-6 py-4 border-b border-slate-50 hover:bg-slate-50 cursor-pointer text-left focus:outline-none transition-colors"
               >
                 <div className="flex items-center gap-3">

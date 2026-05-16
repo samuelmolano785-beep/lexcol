@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Search, User, Briefcase, Star, ChevronRight, ArrowLeft, TrendingUp, Scale, CheckCircle2, XCircle } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Search, User, Briefcase, Star, ChevronRight, ArrowLeft, TrendingUp, Scale, CheckCircle2, XCircle, AlertCircle, Users, CheckCircle, X } from 'lucide-react';
 
 interface Abogado {
   id: string;
@@ -14,6 +14,15 @@ interface Abogado {
 export default function AbogadosListView() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedAbogado, setSelectedAbogado] = useState<Abogado | null>(null);
+  const [showWizard, setShowWizard] = useState(true);
+  const [toastMessage, setToastMessage] = useState('');
+
+  useEffect(() => {
+    if (toastMessage) {
+      const timer = setTimeout(() => setToastMessage(''), 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [toastMessage]);
 
   const abogados: Abogado[] = [
     { 
@@ -126,6 +135,43 @@ export default function AbogadosListView() {
                 </div>
               ))}
             </div>
+
+            <div className="mt-8 bg-blue-50/50 p-6 rounded-xl border border-blue-100">
+              <h3 className="font-bold text-lg text-legal-blue mb-4">Contactar a {selectedAbogado.name}</h3>
+              <form className="space-y-4" onSubmit={(e) => {
+                e.preventDefault();
+                setToastMessage('Mensaje enviado. El abogado se contactará pronto.');
+                setSelectedAbogado(null);
+              }}>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 mb-1">Motivo de Consulta</label>
+                    <select className="w-full px-4 py-2 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-legal-blue outline-none" required>
+                      <option value="">Seleccione una opción</option>
+                      <option value="asesoria">Asesoría Inicial</option>
+                      <option value="representacion">Representación Legal</option>
+                      <option value="urgencia">Caso de Urgencia</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 mb-1">Tu Teléfono</label>
+                    <input type="tel" placeholder="Número de contacto" className="w-full px-4 py-2 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-legal-blue outline-none" required />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-1">Mensaje Breve</label>
+                  <textarea 
+                    rows={3} 
+                    className="w-full px-4 py-2 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-legal-blue outline-none resize-none"
+                    placeholder="Describa brevemente su caso..."
+                    required
+                  ></textarea>
+                </div>
+                <button type="submit" className="w-full sm:w-auto px-6 bg-legal-blue hover:bg-slate-800 text-white font-medium py-3 rounded-lg transition-colors flex items-center justify-center gap-2">
+                  <CheckCircle2 className="w-5 h-5" /> Enviar Solicitud de Contacto
+                </button>
+              </form>
+            </div>
           </div>
         </div>
       </div>
@@ -137,11 +183,74 @@ export default function AbogadosListView() {
     abogado.specialidad.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
+  if (showWizard) {
+    const caseTypes = [
+      { label: 'Divorcio o Familia', search: 'Familia', icon: Users, color: 'text-rose-500' },
+      { label: 'Terrenos o Propiedades', search: 'Civil', icon: Scale, color: 'text-blue-500' },
+      { label: 'Despido o Problemas Laborales', search: 'Laboral', icon: Briefcase, color: 'text-amber-500' },
+      { label: 'Narcotráfico o Delitos', search: 'Penal', icon: AlertCircle, color: 'text-red-500' },
+    ];
+    
+    return (
+      <div className="space-y-6 max-w-3xl mx-auto mt-8">
+        <div className="text-center mb-10">
+          <h2 className="text-3xl font-serif font-bold text-legal-blue mb-4">¿Qué tipo de caso necesita tratar?</h2>
+          <p className="text-slate-500">Seleccione la categoría de su proceso para encontrar al abogado mejor calificado en ese tema.</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {caseTypes.map((type) => (
+            <button
+              key={type.label}
+              onClick={() => {
+                setSearchTerm(type.search);
+                setShowWizard(false);
+              }}
+              className="flex items-center gap-4 p-6 bg-white rounded-xl shadow-sm border border-slate-200 hover:border-legal-gold hover:shadow-md transition-all text-left"
+            >
+              <div className={`p-4 bg-slate-50 rounded-full ${type.color}`}>
+                <type.icon className="w-8 h-8" />
+              </div>
+              <span className="font-bold text-lg text-slate-800">{type.label}</span>
+            </button>
+          ))}
+          <button
+            onClick={() => setShowWizard(false)}
+            className="flex items-center gap-4 p-6 bg-slate-50 rounded-xl shadow-sm border border-slate-200 hover:bg-slate-100 transition-all text-left col-span-1 md:col-span-2"
+          >
+            <div className="p-4 bg-white rounded-full text-slate-500">
+              <Search className="w-8 h-8" />
+            </div>
+            <div>
+              <span className="font-bold text-lg text-slate-800 block">Otro tipo de caso</span>
+              <span className="text-slate-500 text-sm">Ver todos los abogados disponibles</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="space-y-6">
-      <header>
-        <h2 className="text-3xl font-serif font-bold text-legal-blue">Directorio de Abogados</h2>
-        <p className="text-slate-500 mt-2">Encuentre un profesional para su caso y revise su historial de éxito.</p>
+    <div className="space-y-6 animate-in slide-in-from-bottom-4 duration-300 relative">
+      {toastMessage && (
+        <div className="fixed bottom-6 right-6 bg-slate-900 text-white px-6 py-4 rounded-xl shadow-2xl flex items-center gap-3 animate-in slide-in-from-bottom-5 z-50">
+          <CheckCircle className="w-5 h-5 text-legal-gold" />
+          <span className="font-medium">{toastMessage}</span>
+          <button onClick={() => setToastMessage('')} className="ml-4 hover:bg-slate-800 p-1 rounded-full"><X className="w-4 h-4"/></button>
+        </div>
+      )}
+
+      <header className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+          <h2 className="text-3xl font-serif font-bold text-legal-blue">Directorio de Abogados</h2>
+          <p className="text-slate-500 mt-2">Encuentre un profesional para su caso y revise su historial de éxito.</p>
+        </div>
+        <button 
+          onClick={() => setShowWizard(true)}
+          className="text-sm font-medium text-legal-blue hover:text-legal-gold transition-colors"
+        >
+          Cambiar tipo de caso
+        </button>
       </header>
 
       <div className="relative">

@@ -2,6 +2,7 @@ import { useState, useRef } from 'react';
 import { BookOpen, Search, ArrowLeft, FileText, Scale, Target, Edit3, Loader2, UploadCloud, CheckCircle2, AlertCircle } from 'lucide-react';
 import Markdown from 'react-markdown';
 import { regenerateStrategyStream } from '../lib/gemini';
+import { User } from '../types';
 
 interface Sentencia {
   id: string;
@@ -235,7 +236,7 @@ function SentenciaDetail({
   );
 }
 
-export default function SentenciasView() {
+export default function SentenciasView({ user }: { user: User }) {
   const [selectedSentencia, setSelectedSentencia] = useState<Sentencia | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -245,7 +246,7 @@ export default function SentenciasView() {
       title: 'Sentencia T-123/23 - Derecho a la Salud', 
       date: '2023-10-12', 
       result: 'Favorable al Demandante',
-      juez: 'Dra. María Antonieta Salas',
+      juez: user.role === 'juez' ? user.name : 'Dra. María Antonieta Salas',
       problema: 'Paciente con enfermedad huérfana requiere medicamento de alto costo no incluido en el PBS. La EPS lo niega indicando falta de evidencia científica a pesar de prescripción médica.',
       documentacion: 'Historia clínica completa, tutelas previas, actas de la junta médica.',
       estrategia: 'Demostrar la vulneración inminente del mínimo vital y la conexidad con el derecho a la vida. Solicitar medida provisional inmediata.',
@@ -256,7 +257,7 @@ export default function SentenciasView() {
       title: 'Sentencia C-456/22 - Inexequibilidad', 
       date: '2022-08-05', 
       result: 'Exequible Condicionado',
-      juez: 'Dr. Carlos Hernández',
+      juez: user.role === 'juez' ? user.name : 'Dr. Carlos Hernández',
       problema: 'Demanda sobre artículo de ley de presupuesto que impone tributo desigual a cierto grupo demográfico, vulnerando el principio de igualdad.',
       documentacion: 'Conceptos del Ministerio Público, intervenciones ciudadanas, texto de la ley demandada.',
       estrategia: 'Argumentar por qué la interpretación literal vulnera el principio de igualdad y solicitar a la Corte que module el fallo.',
@@ -267,7 +268,7 @@ export default function SentenciasView() {
       title: 'Sentencia SU-789/21 - Debido Proceso', 
       date: '2021-11-20', 
       result: 'Favorable al Acusado',
-      juez: 'Dra. Lucia Gómez',
+      juez: user.role === 'juez' ? user.name : 'Dra. Lucia Gómez',
       problema: 'El acusado no fue debidamente notificado de las audiencias por un error del juzgado en la dirección de correo y residencia.',
       documentacion: 'Expediente del proceso original, pruebas de notificación fallida, grabaciones de audiencias.',
       estrategia: 'Evidenciar la falla en la cadena de custodia y la vulneración del derecho a la defensa por notificación indebida, solicitando nulidad.',
@@ -293,8 +294,12 @@ export default function SentenciasView() {
   return (
     <div className="space-y-6">
       <header>
-        <h2 className="text-3xl font-serif font-bold text-legal-blue">Banco de Sentencias</h2>
-        <p className="text-slate-500 mt-2">Haga clic en una sentencia para ver la estrategia a seguir y las leyes necesarias para ganar el caso.</p>
+        <h2 className="text-3xl font-serif font-bold text-legal-blue">
+          {user.role === 'juez' ? 'Mis Casos y Procesos en Decisión' : 'Banco de Sentencias y Procesos'}
+        </h2>
+        <p className="text-slate-500 mt-2">
+          {user.role === 'juez' ? 'Gestione los procesos y sentencias asignados a su despacho para decisiones.' : 'Haga clic en una sentencia o proceso para ver la estrategia a seguir y las leyes necesarias.'}
+        </p>
       </header>
 
       <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200">

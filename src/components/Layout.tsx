@@ -7,7 +7,8 @@ import {
   Settings, 
   LogOut, 
   Menu,
-  Bell
+  Bell,
+  FolderOpen
 } from 'lucide-react';
 import { useState } from 'react';
 
@@ -23,14 +24,15 @@ export default function Layout({ children, currentView, setCurrentView, user, on
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const navItems = [
+    { id: 'casos', label: 'Casos en Procesos', icon: FolderOpen, roles: ['juez'] },
     { id: 'abogados_list', label: 'Directorio de Abogados', icon: Users, roles: ['ciudadano'] },
     { id: 'derechos', label: 'Mis Derechos', icon: Book, roles: ['ciudadano'] },
     { id: 'detector', label: 'Detector de Contradicciones', icon: Scale, roles: ['juez'] },
     { id: 'asesor', label: 'Simulador de Casos AI', icon: Scale, roles: ['abogado'] },
-    { id: 'alertas', label: 'Alertas y Citaciones', icon: Bell, badge: 2, roles: ['abogado', 'juez'] },
-    { id: 'sentencias', label: 'Sentencias', icon: Book, roles: ['abogado', 'juez'] },
+    { id: 'alertas', label: 'Alertas y Citaciones', icon: Bell, badge: 2, roles: ['abogado', 'juez', 'ciudadano'] },
+    { id: 'sentencias', label: 'Sentencias', icon: Book, roles: ['abogado'] },
     { id: 'juezas', label: 'Directorio de Jueces', icon: Gavel, roles: ['abogado'] },
-    { id: 'constitucion', label: 'Constitución (Artículos)', icon: Book, roles: ['abogado', 'juez', 'ciudadano'] },
+    { id: 'constitucion', label: 'Constitución', icon: Book, roles: ['abogado', 'juez', 'ciudadano'] },
     { id: 'ajustes', label: 'Mi Perfil', icon: Settings, roles: ['abogado', 'juez', 'ciudadano'] },
   ].filter(item => item.roles.includes(user.role));
 
@@ -50,9 +52,12 @@ export default function Layout({ children, currentView, setCurrentView, user, on
         ${sidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0 md:static'}
         flex flex-col
       `}>
-        <div className="p-6 flex items-center gap-3 border-b border-slate-700/50">
-          <Scale className="w-8 h-8 text-legal-gold" />
-          <h1 className="text-xl font-serif font-bold tracking-wide">LexCol</h1>
+        <div className="p-6 border-b border-slate-700/50">
+          <div className="flex flex-col items-center gap-3 mb-3">
+            <img src="/logo.png" alt="Justo A Tiempo Legal Logo" className="w-20 h-20 object-contain rounded-lg" />
+            <h1 className="text-2xl font-serif font-bold tracking-wide">LEXIUM</h1>
+          </div>
+          <p className="text-[10px] uppercase tracking-widest text-legal-gold font-semibold text-center">Justo • A Tiempo • Legal</p>
         </div>
 
         <nav className="flex-1 py-6 px-3 space-y-1">
@@ -114,7 +119,7 @@ export default function Layout({ children, currentView, setCurrentView, user, on
           >
             <Menu className="w-6 h-6" />
           </button>
-          <span className="ml-4 text-lg font-serif font-bold text-legal-blue">LexCol</span>
+          <span className="ml-4 text-lg font-serif font-bold text-legal-blue tracking-widest">LEXIUM</span>
         </header>
 
         <div className="flex-1 overflow-auto bg-slate-50/50 p-4 md:p-8">
