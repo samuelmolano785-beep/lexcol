@@ -4,7 +4,7 @@ let aiInstance: GoogleGenAI | null = null;
 function getAi() {
   if (!aiInstance) {
     aiInstance = new GoogleGenAI({
-      apiKey: process.env.GEMINI_API_KEY || "dummy_key_to_prevent_crash_at_startup",
+      GEMINI_API_KEY=AIzaSyCEMFCIFi-l5vfhHyLigJHWhXJ0_n6Zx0o
     });
   }
   return aiInstance;
