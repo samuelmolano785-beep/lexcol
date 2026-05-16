@@ -1,4 +1,4 @@
-import { GoogleGenAI } from '@google/genai';
+import { GoogleGenAI } from "@google/genai";
 
 const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
@@ -6,7 +6,7 @@ const ai = new GoogleGenAI({
 
 export async function* generateLegalStrategyStream(
   caseDescription: string,
-  clientRole: 'victima' | 'acusado'
+  clientRole: "victima" | "acusado",
 ) {
   const systemPrompt = `Eres un abogado litigante experto en derecho penal, civil y constitucional en Colombia.
 Tu objetivo es ayudar a otro abogado a preparar la estrategia legal para el siguiente caso.
@@ -28,24 +28,22 @@ Estructura tu respuesta exactamente así:
 
   try {
     const responseStream = await ai.models.generateContentStream({
-      model: 'gemini-2.5-flash',
+      model: "gemini-2.5-flash",
       contents: prompt,
     });
-    
+
     for await (const chunk of responseStream) {
       if (chunk.text) {
         yield chunk.text;
       }
     }
   } catch (error) {
-    console.error('Error generating strategy:', error);
-    throw new Error('Hubo un error al generar la estrategia legal con IA.');
+    console.error("Error generating strategy:", error);
+    throw new Error("Hubo un error al generar la estrategia legal con IA.");
   }
 }
 
-export async function* regenerateStrategyStream(
-  caseProblem: string
-) {
+export async function* regenerateStrategyStream(caseProblem: string) {
   const systemPrompt = `Eres un abogado litigante experto en derecho en Colombia.
 Se han modificado los detalles del caso. Analiza los nuevos hechos y genera una nueva estrategia.
 
@@ -61,24 +59,24 @@ Estructura tu respuesta exactamente así, utilizando el formato Markdown:
 
   try {
     const responseStream = await ai.models.generateContentStream({
-      model: 'gemini-2.5-flash',
+      model: "gemini-2.5-flash",
       contents: systemPrompt,
     });
-    
+
     for await (const chunk of responseStream) {
       if (chunk.text) {
         yield chunk.text;
       }
     }
   } catch (error) {
-    console.error('Error regenerating strategy:', error);
-    throw new Error('Hubo un error al generar la nueva estrategia legal con IA.');
+    console.error("Error regenerating strategy:", error);
+    throw new Error(
+      "Hubo un error al generar la nueva estrategia legal con IA.",
+    );
   }
 }
 
-export async function* generateContradiccionesStream(
-  evidencia: string
-) {
+export async function* generateContradiccionesStream(evidencia: string) {
   const systemPrompt = `Eres un juez y analista experto en determinar inconsistencias en testimonios jurídicos.
 Tienes que leer las declaraciones, testimonios y fechas proporcionadas y encontrar todas las contradicciones.
 
@@ -94,17 +92,17 @@ Estructura tu respuesta exactamente así, utilizando el formato Markdown:
 
   try {
     const responseStream = await ai.models.generateContentStream({
-      model: 'gemini-2.5-flash',
+      model: "gemini-2.5-flash",
       contents: systemPrompt,
     });
-    
+
     for await (const chunk of responseStream) {
       if (chunk.text) {
         yield chunk.text;
       }
     }
   } catch (error) {
-    console.error('Error generating contradicciones:', error);
-    throw new Error('Hubo un error al generar el análisis de contradicciones.');
+    console.error("Error generating contradicciones:", error);
+    throw new Error("Hubo un error al generar el análisis de contradicciones.");
   }
 }
