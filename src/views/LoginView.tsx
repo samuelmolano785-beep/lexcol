@@ -47,6 +47,21 @@ export default function LoginView({ onLogin }: LoginViewProps) {
       return;
     }
 
+    const emailLower = email.toLowerCase();
+    let isAllowed = false;
+    if (role === "ciudadano" && emailLower === "samuelmolano785@gmail.com") isAllowed = true;
+    if (role === "abogado" && emailLower === "samuel2010217@gmail.com") isAllowed = true;
+    if (role === "juez" && emailLower === "isabela123@gmail.com") isAllowed = true;
+
+    if (!isAllowed) {
+      setAiResult({
+        status: "denied",
+        rating: 0,
+        message: `ALERTA LEXIUM: El correo electrónico ${email} no está autorizado para acceder como ${role.toUpperCase()}. Acceso denegado.`,
+      });
+      return;
+    }
+
     if (view === "register" && (role === "abogado" || role === "juez")) {
       const isFake =
         name.toLowerCase().includes("falso") ||
